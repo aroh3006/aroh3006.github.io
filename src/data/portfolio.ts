@@ -271,7 +271,7 @@ export const leadership = [
   {
     role: "Member",
     organization: "Placement Committee — MIT Bengaluru",
-    period: "2024 – Present",
+    period: "2024 – 2025",
     description:
       "Active member of the Placement Committee at MIT Bengaluru, facilitating recruitment processes, coordinating with companies, and ensuring a smooth placement experience for students.",
   },
@@ -285,7 +285,7 @@ export const leadership = [
   {
     role: "Vice Captain",
     organization: "Aries — General Championship",
-    period: "2024 – 2025",
+    period: "2023 – 2024",
     description:
       "Served as Vice Captain of Aries in the General Championship. Secured 1st position in the General Championship by contributing to team strategy, coordination, and competitive performance.",
   },
