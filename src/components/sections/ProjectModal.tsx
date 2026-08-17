@@ -165,7 +165,7 @@ export default function ProjectModal({ projectId, onClose }: ProjectModalProps) 
                     style={{ cursor: 'none' }}
                     data-cursor-hover
                   >
-                    LIVE DEMO ↗
+                    VIEW LIVE WEBSITE ↗
                   </a>
                 )}
               </div>

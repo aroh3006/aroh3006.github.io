@@ -34,11 +34,14 @@ export default function Projects() {
         <div
           ref={ref}
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '1px',
-            border: '1px solid var(--border-subtle)',
+            display: 'flex',
+            overflowX: 'auto',
+            gap: 24,
+            paddingBottom: 32,
+            scrollSnapType: 'x mandatory',
+            alignItems: 'stretch',
           }}
+          className="hide-scrollbar"
         >
           {projects.map((project, i) => (
             <motion.div
@@ -50,6 +53,14 @@ export default function Projects() {
               onClick={() => setActiveProject(project.id)}
               data-cursor-hover
               whileHover={{ backgroundColor: 'rgba(139,125,107,0.04)' }}
+              style={{
+                flex: '0 0 auto',
+                width: 'min(420px, 85vw)',
+                scrollSnapAlign: 'start',
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: '460px',
+              }}
             >
               {/* Project number */}
               <p className="label-mono" style={{ marginBottom: 24 }}>
@@ -114,7 +125,7 @@ export default function Projects() {
               </div>
 
               {/* View arrow */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 'auto' }}>
                 <span style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.65rem',

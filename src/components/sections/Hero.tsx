@@ -55,7 +55,7 @@ export default function Hero() {
           <div>
             {heroSecondary.map((line, i) => (
               <div key={i} className="text-reveal-wrapper">
-                <div
+                <p
                   ref={(el) => { if (el) secondaryRefs.current[i] = el; }}
                   className="text-reveal-inner heading-hero"
                   style={{
@@ -64,7 +64,7 @@ export default function Hero() {
                   }}
                 >
                   {line}
-                </div>
+                </p>
               </div>
             ))}
           </div>

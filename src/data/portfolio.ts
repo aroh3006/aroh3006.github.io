@@ -53,10 +53,17 @@ export const experiences = [
     id: "internloom",
     company: "InternLoom",
     role: "Intern",
-    period: "2025",
+    period: "November 2024 – March 2025",
     description:
       "Grew engagement by over 3× and followers by 40% through a consistent cross-platform content strategy across LinkedIn, Instagram, and YouTube. Led content calendar planning using trend forecasting, hashtag analysis, and AI-assisted copywriting while coordinating the content team to ensure consistent delivery and sustained audience growth.",
-    technologies: [],
+    technologies: [
+      "Branding",
+      "Digital Marketing",
+      "Marketing Strategy",
+      "Content Strategy",
+      "Social Media",
+      "Content Marketing",
+    ],
     certificate: "/certificates/internloom-internship.pdf",
   },
 ];
@@ -87,6 +94,31 @@ export const projects = [
     category: "Security",
   },
   {
+    id: "watchlist",
+    name: "WATCHLIST",
+    tagline: "Personal TV-show and movie tracking application",
+    shortDescription:
+      "A modern successor to TV Time for tracking shows and movies with custom statistics, watch heatmaps, and data import/export.",
+    problem:
+      "Tracking TV show and movie progress across multiple streaming services often leads to fragmented watch histories, missing episode reminders, and reliance on third-party platforms that may shut down or restrict data access.",
+    approach:
+      "Built a full-stack web application using Next.js 14, TypeScript, Prisma, and Tailwind CSS. Implemented event-based watch logging, a user activity contribution heatmap, rules-based achievement badges, agnostic metadata provider integration, and robust CSV/JSON data import and export.",
+    technologies: ["Next.js 14", "TypeScript", "Prisma", "SQLite", "Tailwind CSS", "NextAuth", "Vitest"],
+    features: [
+      "One-click episode and movie watch tracking with rewatch history",
+      "Interactive watch activity contribution heatmap and streak tracking",
+      "Comprehensive statistics (watch time, monthly activity, genre breakdowns)",
+      "Rules-engine based achievement badge evaluation",
+      "Data import/export with CSV parsing and formula-injection protection",
+      "Provider-agnostic metadata architecture (TMDB adapter & local dataset)",
+    ],
+    challenges:
+      "Designing an event-driven watch log system rather than simple boolean flags allowed accurate rewatches and timezone-aware streak calculations, while ensuring idempotent CSV imports without data duplication.",
+    github: "https://github.com/aroh3006/watchlist",
+    demo: "https://watchlist-aroh.vercel.app/",
+    category: "Full Stack",
+  },
+  {
     id: "password-auditor",
     name: "PASSWORD SECURITY AUDITOR",
     tagline: "Evaluate, simulate, and report on password security",
@@ -108,6 +140,31 @@ export const projects = [
     github: "https://github.com/aroh3006/Password-Auditing-Tool",
     demo: null,
     category: "Security",
+  },
+  {
+    id: "lockin",
+    name: "LOCKIN",
+    tagline: "Placement season preparation tracker dashboard",
+    shortDescription:
+      "A self-contained dashboard for tracking DSA practice, cybersecurity studies, TryHackMe rooms, core CS revision, and job application pipelines.",
+    problem:
+      "Preparing for placement season across multiple domains (DSA, Security, Core CS, Applications) makes it difficult to maintain visibility over what was actually accomplished versus what is overdue for revision.",
+    approach:
+      "Engineered a zero-dependency, single-file web dashboard using Vanilla JavaScript and LocalStorage. Structured prep into daily focus rotations, pattern-tagged DSA spaced repetition, TryHackMe room logs, core CS revision, placement interview pipelines, and weekly rolling review reflections.",
+    technologies: ["Vanilla JS", "HTML5", "CSS3", "LocalStorage", "GitHub Pages"],
+    features: [
+      "Daily focus planner with DSA spaced-revisit notifications (Day 3/10/30)",
+      "Pattern-tagged DSA problem tracker with full solve history",
+      "TryHackMe room tracker and cybersecurity topic rotation staleness indicators",
+      "Core CS revision tracking (DBMS, OOP, OS, Networks)",
+      "Company placement pipeline tracking with stage status and event alerts",
+      "Rolling 7-day progress analytics and study activity heatmaps",
+    ],
+    challenges:
+      "Building a feature-complete, multi-tab dashboard with persistent state and spaced-revisit algorithms entirely in Vanilla JS without external frameworks required modular code architecture and zero-dependency state management.",
+    github: "https://github.com/aroh3006/lockin",
+    demo: "https://aroh3006.github.io/lockin/",
+    category: "Web Development",
   },
   {
     id: "port-scanner",

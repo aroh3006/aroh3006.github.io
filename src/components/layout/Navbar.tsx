@@ -59,7 +59,7 @@ export default function Navbar() {
           transition: 'background 0.4s ease, border-color 0.4s ease',
         }}
       >
-        <div className="container-main flex items-center justify-between" style={{ paddingTop: 18, paddingBottom: 18 }}>
+        <div className="container-main flex items-center justify-between" style={{ paddingTop: 14, paddingBottom: 14 }}>
 
           {/* Logo — name */}
           <button
@@ -70,13 +70,13 @@ export default function Navbar() {
             <span style={{
               fontFamily: 'var(--font-display)',
               fontWeight: 700,
-              fontSize: '1.25rem',
+              fontSize: '1.05rem',
               letterSpacing: '-0.01em',
               textTransform: 'uppercase',
               color: 'var(--text-primary)',
               transition: 'opacity 0.2s ease',
               display: 'block',
-              lineHeight: 1.15,
+              lineHeight: 1.1,
             }}>
               AROH<br />MAURYA
             </span>
@@ -86,7 +86,7 @@ export default function Navbar() {
           <nav
             style={{
               border: '1px solid var(--border-subtle)',
-              padding: '10px 20px',
+              padding: '8px 20px',
             }}
             aria-label="Main navigation"
           >
@@ -108,11 +108,11 @@ export default function Navbar() {
           </nav>
 
           {/* Resume and Writeups */}
-          <div className="flex items-center" style={{ gap: 16 }}>
+          <div className="flex items-center" style={{ gap: 12 }}>
             <a
               href="/writeups.html"
               className="btn-outline"
-              style={{ cursor: 'none' }}
+              style={{ cursor: 'none', padding: '9px 18px', fontSize: '0.75rem' }}
               aria-label="View Writeups"
             >
               WRITEUPS
@@ -121,7 +121,7 @@ export default function Navbar() {
               href={personal.resume}
               download
               className="btn-outline"
-              style={{ cursor: 'none' }}
+              style={{ cursor: 'none', padding: '9px 18px', fontSize: '0.75rem' }}
               aria-label="Download resume"
             >
               RESUME
