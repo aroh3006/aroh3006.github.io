@@ -70,6 +70,31 @@ export const experiences = [
 
 export const projects = [
   {
+    id: "loosewire",
+    name: "LOOSEWIRE",
+    tagline: "Payment integration security scanner for web and Android",
+    shortDescription:
+      "Payment integration security scanner that detects common payment wiring vulnerabilities across web frameworks and Android applications.",
+    problem:
+      "Payment integration vulnerabilities, including hardcoded keys, missing signature verification, and insecure fallbacks, are routinely introduced across diverse web frameworks and Android apps, yet no framework-agnostic scanner existed to catch them systematically before they reach production.",
+    approach:
+      "Built a framework-agnostic static security scanner that decouples detection rules from framework parsers, enabling new framework support without touching existing rules. Extended coverage to compiled Android APKs via JADX decompilation. Deployed as a containerized FastAPI web app on Render for the Razorpay AI Buildathon (AI Risk Manager track).",
+    technologies: ["Python", "FastAPI", "Docker", "JADX", "Static Analysis"],
+    features: [
+      "Framework-agnostic detection of 4 classes of payment integration vulnerabilities across Flask, FastAPI, and Express",
+      "New framework support addable without modifying existing detection rules",
+      "88.9% precision and 100% recall (94.1% F1) on a held-out fixture set",
+      "Documented TP/FP/FN methodology with false-positive cost analysis",
+      "Android APK coverage via JADX decompilation of compiled apps",
+      "Live containerized web app deployed on Render",
+    ],
+    challenges:
+      "Achieving high recall without sacrificing precision required a careful rule-tuning discipline: evaluation was performed exclusively on a held-out fixture set never seen during rule development, ensuring the F1 score reflects genuine generalization rather than overfitting.",
+    github: "https://github.com/aroh3006/Loosewire",
+    demo: "https://loosewire.onrender.com",
+    category: "Security",
+  },
+  {
     id: "vigilance",
     name: "VIGILANCE",
     tagline: "Windows Endpoint Intrusion Detection System",
