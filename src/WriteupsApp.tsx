@@ -212,7 +212,7 @@ export default function WriteupsApp() {
             </h2>
           </div>
 
-          {/* Column headers — desktop only */}
+          {/* Column headers: desktop only */}
           {!isMobile && (
             <div style={{
               display: 'grid',

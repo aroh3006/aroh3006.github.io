@@ -61,7 +61,7 @@ export default function Navbar() {
       >
         <div className="container-main flex items-center justify-between" style={{ paddingTop: 14, paddingBottom: 14 }}>
 
-          {/* Logo — name */}
+          {/* Logo: name */}
           <button
             onClick={() => handleNav('home')}
             style={{ cursor: 'none', border: 'none', background: 'none' }}

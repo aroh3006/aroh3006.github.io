@@ -1,5 +1,5 @@
 // ============================================================
-// portfolio.ts — Source of truth for all portfolio content
+// portfolio.ts: Source of truth for all portfolio content
 // ============================================================
 
 export const personal = {
@@ -25,9 +25,9 @@ export const heroSecondary = [
 ];
 
 export const about = {
-  summary: `Cybersecurity-focused Computer Science undergraduate specializing in vulnerability assessment, endpoint security, and secure software development. Experienced in security testing, API assessment, and building practical cybersecurity tools.
+  summary: `Cybersecurity-focused Computer Science undergraduate specializing in vulnerability assessment, endpoint security and secure software development. Experienced in security testing, API assessment and building practical cybersecurity tools.
 
-Beyond technology, I bring strong leadership and communication skills enabling me to collaborate effectively with diverse teams. I am actively seeking opportunities in cybersecurity, risk analysis, and information security where I can contribute to building secure, scalable and compliant systems.`,
+Beyond technology, I bring strong leadership and communication skills enabling me to collaborate effectively with diverse teams. I am actively seeking opportunities in cybersecurity, risk analysis and information security where I can contribute to building secure, scalable and compliant systems.`,
 };
 
 export const experiences = [
@@ -37,7 +37,7 @@ export const experiences = [
     role: "Cybersecurity Intern",
     period: "June 2026 – July 2026",
     description:
-      "Conducting authorized vulnerability assessments of WardenIQ. Performing API security testing using Burp Suite, and testing authentication, authorization, and session management flows. Reviewing application security against OWASP Top 10 and conducting IDOR testing and vulnerability validation.",
+      "Conducting authorized vulnerability assessments of WardenIQ. Performing API security testing using Burp Suite and testing authentication, authorization and session management flows. Reviewing application security against OWASP Top 10 and conducting IDOR testing and vulnerability validation.",
     technologies: [
       "Burp Suite",
       "OWASP Top 10",
@@ -55,7 +55,7 @@ export const experiences = [
     role: "Intern",
     period: "November 2024 – March 2025",
     description:
-      "Grew engagement by over 3× and followers by 40% through a consistent cross-platform content strategy across LinkedIn, Instagram, and YouTube. Led content calendar planning using trend forecasting, hashtag analysis, and AI-assisted copywriting while coordinating the content team to ensure consistent delivery and sustained audience growth.",
+      "Grew engagement by over 3× and followers by 40% through a consistent cross-platform content strategy across LinkedIn, Instagram and YouTube. Led content calendar planning using trend forecasting, hashtag analysis and AI-assisted copywriting while coordinating the content team to ensure consistent delivery and sustained audience growth.",
     technologies: [
       "Branding",
       "Digital Marketing",
@@ -76,12 +76,12 @@ export const projects = [
     shortDescription:
       "Payment integration security scanner that detects common payment wiring vulnerabilities across web frameworks and Android applications.",
     problem:
-      "Payment integration vulnerabilities, including hardcoded keys, missing signature verification, and insecure fallbacks, are routinely introduced across diverse web frameworks and Android apps, yet no framework-agnostic scanner existed to catch them systematically before they reach production.",
+      "Payment integration vulnerabilities, including hardcoded keys, missing signature verification and insecure fallbacks, are routinely introduced across diverse web frameworks and Android apps. No framework-agnostic scanner existed to catch them systematically before they reach production.",
     approach:
       "Built a framework-agnostic static security scanner that decouples detection rules from framework parsers, enabling new framework support without touching existing rules. Extended coverage to compiled Android APKs via JADX decompilation. Deployed as a containerized FastAPI web app on Render for the Razorpay AI Buildathon (AI Risk Manager track).",
     technologies: ["Python", "FastAPI", "Docker", "JADX", "Static Analysis"],
     features: [
-      "Framework-agnostic detection of 4 classes of payment integration vulnerabilities across Flask, FastAPI, and Express",
+      "Framework-agnostic detection of 4 classes of payment integration vulnerabilities across Flask, FastAPI and Express",
       "New framework support addable without modifying existing detection rules",
       "88.9% precision and 100% recall (94.1% F1) on a held-out fixture set",
       "Documented TP/FP/FN methodology with false-positive cost analysis",
@@ -99,11 +99,11 @@ export const projects = [
     name: "VIGILANCE",
     tagline: "Windows Endpoint Intrusion Detection System",
     shortDescription:
-      "A real-time endpoint monitoring system with encrypted logging, webcam evidence capture, and Telegram-based alerting.",
+      "A real-time endpoint monitoring system with encrypted logging, webcam evidence capture and Telegram-based alerting.",
     problem:
-      "Detecting unauthorized access on Windows endpoints requires a solution that can monitor activity in real time, capture evidence, and alert administrators without relying on cloud infrastructure.",
+      "Detecting unauthorized access on Windows endpoints requires a solution that can monitor activity in real time, capture evidence and alert administrators without relying on cloud infrastructure.",
     approach:
-      "Built a lightweight desktop application that continuously monitors endpoint activity, captures webcam frames on trigger events, encrypts all logs for integrity, and pushes instant alerts via the Telegram API — giving security teams immediate, verifiable evidence of intrusions.",
+      "Built a lightweight desktop application that continuously monitors endpoint activity, captures webcam frames on trigger events, encrypts all logs for integrity and pushes instant alerts via the Telegram API. This gives security teams immediate, verifiable evidence of intrusions.",
     technologies: ["Python", "Tkinter", "OpenCV", "Cryptography", "Telegram API"],
     features: [
       "Real-time endpoint monitoring",
@@ -123,11 +123,11 @@ export const projects = [
     name: "WATCHLIST",
     tagline: "Personal TV-show and movie tracking application",
     shortDescription:
-      "A modern successor to TV Time for tracking shows and movies with custom statistics, watch heatmaps, and data import/export.",
+      "A modern successor to TV Time for tracking shows and movies with custom statistics, watch heatmaps and data import/export.",
     problem:
-      "Tracking TV show and movie progress across multiple streaming services often leads to fragmented watch histories, missing episode reminders, and reliance on third-party platforms that may shut down or restrict data access.",
+      "Tracking TV show and movie progress across multiple streaming services often leads to fragmented watch histories, missing episode reminders and reliance on third-party platforms that may shut down or restrict data access.",
     approach:
-      "Built a full-stack web application using Next.js 14, TypeScript, Prisma, and Tailwind CSS. Implemented event-based watch logging, a user activity contribution heatmap, rules-based achievement badges, agnostic metadata provider integration, and robust CSV/JSON data import and export.",
+      "Built a full-stack web application using Next.js 14, TypeScript, Prisma and Tailwind CSS. Implemented event-based watch logging, a user activity contribution heatmap, rules-based achievement badges, agnostic metadata provider integration and robust CSV/JSON data import and export.",
     technologies: ["Next.js 14", "TypeScript", "Prisma", "SQLite", "Tailwind CSS", "NextAuth", "Vitest"],
     features: [
       "One-click episode and movie watch tracking with rewatch history",
@@ -138,7 +138,7 @@ export const projects = [
       "Provider-agnostic metadata architecture (TMDB adapter & local dataset)",
     ],
     challenges:
-      "Designing an event-driven watch log system rather than simple boolean flags allowed accurate rewatches and timezone-aware streak calculations, while ensuring idempotent CSV imports without data duplication.",
+      "Designing an event-driven watch log system rather than simple boolean flags allowed accurate rewatches and timezone-aware streak calculations. It also ensured idempotent CSV imports without data duplication.",
     github: "https://github.com/aroh3006/watchlist",
     demo: "https://watchlist-aroh.vercel.app/",
     category: "Full Stack",
@@ -146,13 +146,13 @@ export const projects = [
   {
     id: "password-auditor",
     name: "PASSWORD SECURITY AUDITOR",
-    tagline: "Evaluate, simulate, and report on password security",
+    tagline: "Evaluate, simulate and report on password security",
     shortDescription:
-      "A desktop tool for evaluating password strength, simulating dictionary attacks, and generating security reports.",
+      "A desktop tool for evaluating password strength, simulating dictionary attacks and generating security reports.",
     problem:
       "Weak passwords remain the most exploited attack vector. Organizations and individuals need a way to understand how their passwords hold up against real-world attack techniques before attackers find out for them.",
     approach:
-      "Developed a Python desktop application that applies multi-factor strength evaluation — entropy analysis, dictionary attack simulation, SHA-256 hashing — and produces structured security reports to communicate findings clearly.",
+      "Developed a Python desktop application that applies multi-factor strength evaluation (entropy analysis, dictionary attack simulation, SHA-256 hashing) and produces structured security reports to communicate findings clearly.",
     technologies: ["Python", "Tkinter"],
     features: [
       "Multi-factor password strength evaluation",
@@ -171,11 +171,11 @@ export const projects = [
     name: "LOCKIN",
     tagline: "Placement season preparation tracker dashboard",
     shortDescription:
-      "A self-contained dashboard for tracking DSA practice, cybersecurity studies, TryHackMe rooms, core CS revision, and job application pipelines.",
+      "A self-contained dashboard for tracking DSA practice, cybersecurity studies, TryHackMe rooms, core CS revision and job application pipelines.",
     problem:
       "Preparing for placement season across multiple domains (DSA, Security, Core CS, Applications) makes it difficult to maintain visibility over what was actually accomplished versus what is overdue for revision.",
     approach:
-      "Engineered a zero-dependency, single-file web dashboard using Vanilla JavaScript and LocalStorage. Structured prep into daily focus rotations, pattern-tagged DSA spaced repetition, TryHackMe room logs, core CS revision, placement interview pipelines, and weekly rolling review reflections.",
+      "Engineered a zero-dependency, single-file web dashboard using Vanilla JavaScript and LocalStorage. Structured prep into daily focus rotations, pattern-tagged DSA spaced repetition, TryHackMe room logs, core CS revision, placement interview pipelines and weekly rolling review reflections.",
     technologies: ["Vanilla JS", "HTML5", "CSS3", "LocalStorage", "GitHub Pages"],
     features: [
       "Daily focus planner with DSA spaced-revisit notifications (Day 3/10/30)",
@@ -196,11 +196,11 @@ export const projects = [
     name: "PORT SCANNER",
     tagline: "Fast, configurable network reconnaissance tool",
     shortDescription:
-      "A desktop-based port scanner with quick scan, full scan, service detection, and report generation.",
+      "A desktop-based port scanner with quick scan, full scan, service detection and report generation.",
     problem:
-      "Understanding an organization's exposed attack surface starts with mapping open ports and running services — a foundational step in any authorized security assessment that most tooling makes inaccessible to beginners.",
+      "Understanding an organization's exposed attack surface starts with mapping open ports and running services. It is a foundational step in any authorized security assessment that most tooling makes inaccessible to beginners.",
     approach:
-      "Built a Python desktop application wrapping Nmap with a clean Tkinter interface, offering Quick Scan and Full Scan modes, service version detection, and structured report export — making network reconnaissance accessible without sacrificing accuracy.",
+      "Built a Python desktop application wrapping Nmap with a clean Tkinter interface, offering Quick Scan and Full Scan modes, service version detection and structured report export. This makes network reconnaissance accessible without sacrificing accuracy.",
     technologies: ["Python", "Tkinter", "Nmap"],
     features: [
       "Quick Scan and Full Scan modes",
@@ -226,7 +226,7 @@ export const certifications = [
     credentialId: "", // ← Add your CEH credential ID if available
     image: "/certificates/ceh.pdf",
     description:
-      "Industry-recognized certification validating skills in ethical hacking, penetration testing, and cybersecurity defense methodologies across 20 domains.",
+      "Industry-recognized certification validating skills in ethical hacking, penetration testing and cybersecurity defense methodologies across 20 domains.",
   },
   {
     id: "google-cyber",
@@ -237,7 +237,7 @@ export const certifications = [
     credentialId: "", // ← Add your Google credential ID if available
     image: "/certificates/google-cybersecurity.pdf",
     description:
-      "Comprehensive program covering foundations of cybersecurity, network security, Linux, SQL, Python for automation, and security information and event management (SIEM).",
+      "Comprehensive program covering foundations of cybersecurity, network security, Linux, SQL, Python for automation and security information and event management (SIEM).",
   },
   {
     id: "ibm-soc",
@@ -257,7 +257,7 @@ export const certifications = [
     year: "2026",
     credentialId: "",
     image: "/certificates/cloud-computing-fundamentals.pdf",
-    description: "Core concepts of cloud computing, deployment models, and architecture.",
+    description: "Core concepts of cloud computing, deployment models and architecture.",
   },
 
   {
@@ -268,7 +268,7 @@ export const certifications = [
     year: "2024",
     credentialId: "",
     image: "/certificates/ordered-data-structures.pdf",
-    description: "Advanced data structures, algorithmic analysis, and implementation.",
+    description: "Advanced data structures, algorithmic analysis and implementation.",
   },
   {
     id: "umich-lpt",
@@ -295,45 +295,45 @@ export const certifications = [
 export const leadership = [
   {
     role: "Member",
-    organization: "Placement Committee — MIT Bengaluru",
+    organization: "Placement Committee, MIT Bengaluru",
     period: "2024 – 2025",
     description:
-      "Active member of the Placement Committee at MIT Bengaluru, facilitating recruitment processes, coordinating with companies, and ensuring a smooth placement experience for students.",
+      "Active member of the Placement Committee at MIT Bengaluru, facilitating recruitment processes, coordinating with companies and ensuring a smooth placement experience for students.",
   },
   {
     role: "President",
     organization: "Pop Culture Club (OtakuSpot)",
     period: "2024 – 2025",
     description:
-      "Led the Pop Culture Club at MIT Bengaluru — organizing events, managing the team, and growing the community across campus.",
+      "Led the Pop Culture Club at MIT Bengaluru by organizing events, managing the team and growing the community across campus.",
   },
   {
     role: "Vice Captain",
-    organization: "Aries — General Championship",
+    organization: "Aries, General Championship",
     period: "2023 – 2024",
     description:
-      "Served as Vice Captain of Aries in the General Championship. Secured 1st position in the General Championship by contributing to team strategy, coordination, and competitive performance.",
+      "Served as Vice Captain of Aries in the General Championship. Secured 1st position in the General Championship by contributing to team strategy, coordination and competitive performance.",
   },
   {
     role: "Founding Team",
     organization: "Google Developer Student Clubs (GDSC)",
     period: "2023",
     description:
-      "Part of the founding team that established the GDSC chapter at MIT Bengaluru — building the community infrastructure, organizing the first events, and setting the culture from the ground up.",
+      "Part of the founding team that established the GDSC chapter at MIT Bengaluru by building the community infrastructure, organizing the first events and setting the culture from the ground up.",
   },
   {
     role: "Marketing Team",
     organization: "Falak",
     period: "2023 – 2024",
     description:
-      "Drove visibility and engagement for Falak, the cultural fest of MIT Bengaluru, through strategic outreach, event promotion, and content — expanding the organization's reach.",
+      "Drove visibility and engagement for Falak, the cultural fest of MIT Bengaluru, through strategic outreach, event promotion and content. This expanded the organization's reach.",
   },
   {
     role: "Captain",
     organization: "Dr. Virendra Swarup Education Centre",
     period: "2021 – 2022",
     description:
-      "Captain of the house basketball team, leading strategy, team development, and competitive performance at the institutional level.",
+      "Captain of the house basketball team, leading strategy, team development and competitive performance at the institutional level.",
   },
 ];
 

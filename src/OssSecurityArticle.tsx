@@ -75,7 +75,7 @@ const groups: Group[] = [
   {
     title: 'Abuse and denial of service',
     entries: [
-      { name: 'jambonz', paras: ['The rate limiter keyed on the X-Real-IP header. Any client can set that header. A new fake value on each request gave each request its own bucket. So the limit never applied. I changed it to req.ip, which follows the app\'s trusted-proxy setting. It was a two line change. I tested it with a small harness: five spoofed requests all passed before and three were blocked after.'] },
+      { name: 'jambonz', paras: ['The rate limiter keyed on the X-Real-IP header. Any client can set that header. A new fake value on each request gave each request its own bucket. So the limit never applied. I changed it to req.ip. It follows the app\'s trusted-proxy setting. It was a two line change. I tested it with a small harness: five spoofed requests all passed before and three were blocked after.'] },
       { name: 'aioquic', paras: ['A QUIC Version Negotiation packet always has version 0. The server treated that as an unsupported version and answered with another Version Negotiation packet. Two servers with spoofed source addresses could bounce packets forever. I excluded that packet type from the check. The test fails on the old code and passes now.'] },
       { name: 'BossConsole', paras: ['The code that unpacks a downloaded Chromium archive already refused paths outside the target folder. It had no limit on bytes streamed, entry count or directory depth. I added caps for all three against zip bombs.'] },
     ],

@@ -33,7 +33,7 @@ export default function Hero() {
     >
       <div className="container-main" style={{ width: '100%' }}>
 
-        {/* Main editorial text block — max-width for comfortable reading */}
+        {/* Main editorial text block: max-width for comfortable reading */}
         <div style={{ maxWidth: 980, marginBottom: 40 }}>
 
           {/* Primary sentence */}
@@ -51,7 +51,7 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Secondary sentence — slightly reduced size + muted */}
+          {/* Secondary sentence: slightly reduced size + muted */}
           <div>
             {heroSecondary.map((line, i) => (
               <div key={i} className="text-reveal-wrapper">
@@ -116,7 +116,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator — right side */}
+      {/* Scroll indicator: right side */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

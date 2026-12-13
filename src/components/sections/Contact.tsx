@@ -87,7 +87,7 @@ export default function Contact() {
                 maxWidth: 340,
               }}
             >
-              Open to conversations about cybersecurity, interesting problems, and opportunities worth exploring.
+              Open to conversations about cybersecurity, interesting problems and opportunities worth exploring.
             </motion.p>
           </div>
 

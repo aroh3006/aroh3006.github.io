@@ -374,12 +374,12 @@ export default function FamCtfArticle() {
           <Paragraph>The following is the high-level path taken across all six challenges. Each item is expanded in full detail further down.</Paragraph>
           <div style={{ margin: '16px 0 32px 0' }}>
             {[
-              ['Challenge 1 — The Library', 'Decompile the Android app, discover a native function, unpack the APK, and read a hardcoded flag out of a native library using strings.'],
-              ['Challenge 2 — The Database', 'Notice the app signs in anonymously to Firebase, reproduce that anonymous sign-in, and read a protected database node with the resulting token.'],
-              ['Challenge 3 — The Vault', 'Reverse engineer a native function to recover a Firebase App Check debug token, exchange it for a valid App Check token, and read a protected Firestore document.'],
-              ['Challenge 4 — The Endpoint', 'Reverse engineer a custom native request-signing algorithm, rebuild it in Python, sign an admin request, and call a protected API.'],
-              ['Challenge 5 — The Vault Door', 'Attack a web application\'s JSON Web Token by forging an unsigned token to escalate from a normal user to an administrator.'],
-              ['Challenge 6 — The Cloud', 'Chain a Server-Side Request Forgery weakness with the cloud instance metadata service to steal temporary AWS credentials and read a protected file from an S3 bucket.'],
+              ['Challenge 1: The Library', 'Decompile the Android app, discover a native function, unpack the APK and read a hardcoded flag out of a native library using strings.'],
+              ['Challenge 2: The Database', 'Notice the app signs in anonymously to Firebase, reproduce that anonymous sign-in and read a protected database node with the resulting token.'],
+              ['Challenge 3: The Vault', 'Reverse engineer a native function to recover a Firebase App Check debug token, exchange it for a valid App Check token and read a protected Firestore document.'],
+              ['Challenge 4: The Endpoint', 'Reverse engineer a custom native request-signing algorithm, rebuild it in Python, sign an admin request and call a protected API.'],
+              ['Challenge 5: The Vault Door', 'Attack a web application\'s JSON Web Token by forging an unsigned token to escalate from a normal user to an administrator.'],
+              ['Challenge 6: The Cloud', 'Chain a Server-Side Request Forgery weakness with the cloud instance metadata service to steal temporary AWS credentials and read a protected file from an S3 bucket.'],
             ].map(([title, desc], i) => (
               <div key={i} style={{
                 display: 'grid',
@@ -403,7 +403,7 @@ export default function FamCtfArticle() {
 
 
           {/* ═══════════════════════════════════════════
-              CHALLENGE 1 — THE LIBRARY
+              CHALLENGE 1: THE LIBRARY
               ═══════════════════════════════════════════ */}
           <ChallengeHeader number={1} title="The Library" category="Static Analysis (Android)" points={100} />
 
@@ -412,7 +412,7 @@ export default function FamCtfArticle() {
             The challenge gave me a single file: an Android application named <InlineCode>fam-ctf.apk</InlineCode>. The goal of a static analysis challenge is to inspect an application without running it. I read its code and its bundled files to find a secret that the developers left inside.
           </Paragraph>
           <Note>
-            <strong>Beginner note:</strong> an APK is simply the installer package for an Android app. Under the hood it is just a ZIP archive that contains the compiled program code, images, and native libraries. Because developers sometimes hide secrets inside the app believing users will never look, static analysis is often enough to find them.
+            <strong>Beginner note:</strong> an APK is simply the installer package for an Android app. Under the hood it is just a ZIP archive that contains the compiled program code, images and native libraries. Because developers sometimes hide secrets inside the app believing users will never look, static analysis is often enough to find them.
           </Note>
 
           <SectionHeading>Step 1: Decompile the app with JADX</SectionHeading>
@@ -421,12 +421,12 @@ export default function FamCtfArticle() {
           </Paragraph>
           <CodeBlock>{`~/jadx-tool/bin/jadx -d ~/fam_output ~/fam-ctf.apk`}</CodeBlock>
           <Paragraph>
-            The command produced a small number of errors, which is normal for decompilation, but the output was complete enough to read. This gave me a folder of readable source code to search through.
+            The command produced a small number of errors. This is normal for decompilation. The output was complete enough to read. This gave me a folder of readable source code to search through.
           </Paragraph>
 
           <SectionHeading>Step 2: Find the app's own code and the suspicious function</SectionHeading>
           <Paragraph>
-            Decompiled apps contain a lot of library code that is not interesting. I narrowed my attention to the application's own package, <InlineCode>com/ctf</InlineCode>, and inspected <InlineCode>MainActivity.java</InlineCode>. Searching the code for the keyword <InlineCode>native</InlineCode> revealed a very interesting declaration.
+            Decompiled apps contain a lot of library code that is not interesting. I narrowed my attention to the application's own package, <InlineCode>com/ctf</InlineCode>. I inspected <InlineCode>MainActivity.java</InlineCode>. Searching the code for the keyword <InlineCode>native</InlineCode> revealed a very interesting declaration.
           </Paragraph>
           <CodeBlock>{`grep -rn "native" ~/fam_output/sources/com/ctf/`}</CodeBlock>
           <Paragraph>The search found this line:</Paragraph>
@@ -449,7 +449,7 @@ export default function FamCtfArticle() {
 
           <SectionHeading>Step 4: Pull readable text out of the native library</SectionHeading>
           <Paragraph>
-            The <InlineCode>strings</InlineCode> command scans any binary file and prints out sequences of readable characters. Developers often leave secrets as plain text inside compiled libraries, and <InlineCode>strings</InlineCode> is the fastest way to find them. I piped the output into <InlineCode>grep</InlineCode> to only show lines that look like a flag or a secret.
+            The <InlineCode>strings</InlineCode> command scans any binary file and prints out sequences of readable characters. Developers often leave secrets as plain text inside compiled libraries. The <InlineCode>strings</InlineCode> command is the fastest way to find them. I piped the output into <InlineCode>grep</InlineCode> to only show lines that look like a flag or a secret.
           </Paragraph>
           <CodeBlock>{`strings ./lib/x86_64/libfam.so | grep -iE "flag|secret|FAM"`}</CodeBlock>
           <Paragraph>The output revealed the flag in plain text, along with some other hardcoded values that would become useful in later challenges (an API key and a server URL).</Paragraph>
@@ -468,21 +468,21 @@ Server URL: http://172.16.13.107:9000`}</CodeBlock>
 
 
           {/* ═══════════════════════════════════════════
-              CHALLENGE 2 — THE DATABASE
+              CHALLENGE 2: THE DATABASE
               ═══════════════════════════════════════════ */}
           <ChallengeHeader number={2} title="The Database" category="Firebase / Authentication" points={200} />
 
           <SectionHeading>The idea behind the challenge</SectionHeading>
           <Paragraph>
-            The description hinted: the door is open to anyone, and identity is optional here. This is a strong clue that the app uses anonymous authentication, where the server hands out a valid login token to anyone who asks, without a username or password.
+            The description hinted: the door is open to anyone. Identity is optional here. This is a strong clue that the app uses anonymous authentication. Here the server hands out a valid login token to anyone who asks, without a username or password.
           </Paragraph>
           <Note>
-            <strong>Beginner note:</strong> Firebase is a Google platform that gives apps a ready-made backend, including a real-time database and user authentication. A common mistake is to protect data so that only logged-in users can read it, while also allowing anyone to log in anonymously. That combination protects nothing.
+            <strong>Beginner note:</strong> Firebase is a Google platform that gives apps a ready-made backend, including a real-time database and user authentication. A common mistake is to protect data so that only logged-in users can read it and also allow anyone to log in anonymously. That combination protects nothing.
           </Note>
 
           <SectionHeading>Step 1: Understand what the app does</SectionHeading>
           <Paragraph>
-            Studying the decompiled code from Challenge 1, I found the function that verifies this flag. It first calls Firebase anonymous sign-in, then reads a node named <InlineCode>flag</InlineCode> from a Firebase Realtime Database.
+            Studying the decompiled code from Challenge 1, I found the function that verifies this flag. It first calls Firebase anonymous sign-in and then reads a node named <InlineCode>flag</InlineCode> from a Firebase Realtime Database.
           </Paragraph>
           <CodeBlock>{`signInAnonymously()
 // then reads the "flag" reference from:
@@ -493,7 +493,7 @@ Server URL: http://172.16.13.107:9000`}</CodeBlock>
           <CodeBlock>{`curl "https://fam-ctf-default-rtdb.asia-southeast1.firebasedatabase.app/flag.json"`}</CodeBlock>
           <Paragraph>The server responded with:</Paragraph>
           <CodeBlock>{`{"error": "Permission denied"}`}</CodeBlock>
-          <Paragraph>This proved the data was locked to unauthenticated users, so I needed a token.</Paragraph>
+          <Paragraph>This proved the data was locked to unauthenticated users. So I needed a token.</Paragraph>
           <Screenshot src={img.c2_1} alt="Unauthenticated request to the flag node returning Permission denied" caption="Unauthenticated request to the flag node returning Permission denied" />
 
           <SectionHeading>Step 3: Get an anonymous token, exactly like the app does</SectionHeading>
@@ -524,13 +524,13 @@ Server URL: http://172.16.13.107:9000`}</CodeBlock>
 
 
           {/* ═══════════════════════════════════════════
-              CHALLENGE 3 — THE VAULT
+              CHALLENGE 3: THE VAULT
               ═══════════════════════════════════════════ */}
           <ChallengeHeader number={3} title="The Vault" category="Firebase App Check / Native Reverse Engineering" points={300} />
 
           <SectionHeading>The idea behind the challenge</SectionHeading>
           <Paragraph>
-            The description said the vault trusts no one it has not met, and the token is hiding in plain sight. This challenge adds a second layer of protection called Firebase App Check, which tries to ensure that only the genuine app (not a random script) can talk to the backend.
+            The description said the vault trusts no one it has not met. The token is hiding in plain sight. This challenge adds a second layer of protection called Firebase App Check. It tries to ensure that only the genuine app (not a random script) can talk to the backend.
           </Paragraph>
           <Note>
             <strong>Beginner note:</strong> App Check works by making the app prove it is authentic before the backend answers. During development, apps use a special debug token to pass this check. If that debug token can be recovered, an attacker can pretend to be the real app. This flag lives in Cloud Firestore, a different Firebase database, in the collection <InlineCode>flags</InlineCode>, document <InlineCode>flag3</InlineCode>, field <InlineCode>value</InlineCode>.
@@ -538,7 +538,7 @@ Server URL: http://172.16.13.107:9000`}</CodeBlock>
 
           <SectionHeading>Step 1: Find where the debug token comes from</SectionHeading>
           <Paragraph>
-            The verification function reads the flag from Firestore, but only after App Check succeeds. The App Check debug token is produced by a native function called <InlineCode>getDebugToken()</InlineCode>. Unlike Challenge 1, this token was not sitting in plain text inside <InlineCode>strings</InlineCode> output, meaning it was being computed at runtime.
+            The verification function reads the flag from Firestore. It does this only after App Check succeeds. The App Check debug token is produced by a native function called <InlineCode>getDebugToken()</InlineCode>. Unlike Challenge 1, this token was not sitting in plain text inside <InlineCode>strings</InlineCode> output. This means it was computed at runtime.
           </Paragraph>
 
           <SectionHeading>Step 2: Disassemble the native function</SectionHeading>
@@ -547,7 +547,7 @@ Server URL: http://172.16.13.107:9000`}</CodeBlock>
           </Paragraph>
           <CodeBlock>{`objdump -d libfam.so | grep -A 200 "getDebugToken"`}</CodeBlock>
           <Paragraph>
-            Reading the assembly, I discovered the token is not stored directly. Instead it is built by taking a block of encoded bytes and running them through two XOR operations (one against the constant <InlineCode>0xAA</InlineCode>, and one against a 19-byte key), looping over 36 bytes.
+            Reading the assembly, I discovered the token is not stored directly. Instead it is built by taking a block of encoded bytes and running them through two XOR operations (one against the constant <InlineCode>0xAA</InlineCode> and one against a 19-byte key), looping over 36 bytes.
           </Paragraph>
           <Note>
             <strong>Beginner note:</strong> XOR is a reversible scrambling operation. If you know the scrambled data and the key, you can XOR them together again to recover the original. This is exactly what I did.
@@ -581,7 +581,7 @@ print(out.decode())`}</CodeBlock>
   -H "Content-Type: application/json" \\
   -d '{"debug_token":"8F76557D-A35A-4B51-94D4-D0DF98D79B55"}'`}</CodeBlock>
           <Paragraph>
-            The response contained a 933-character App Check token, which I stored in a variable named <InlineCode>APP_CHECK_TOKEN</InlineCode>.
+            The response contained a 933-character App Check token. I stored it in a variable named <InlineCode>APP_CHECK_TOKEN</InlineCode>.
           </Paragraph>
           <Screenshot src={img.c3_3} alt="Exchanging the debug token for a valid App Check token" caption="Exchanging the debug token for a valid App Check token" />
 
@@ -591,18 +591,18 @@ print(out.decode())`}</CodeBlock>
           </Paragraph>
           <CodeBlock>{`curl "https://firestore.googleapis.com/v1/projects/fam-ctf/databases/(default)/documents/flags/flag3" \\
   -H "X-Firebase-AppCheck: $APP_CHECK_TOKEN"`}</CodeBlock>
-          <Paragraph>The document was returned, and its <InlineCode>value</InlineCode> field contained the flag.</Paragraph>
+          <Paragraph>The document was returned and its <InlineCode>value</InlineCode> field contained the flag.</Paragraph>
           <Screenshot src={img.c3_4} alt="Reading the protected Firestore flag3 document using the App Check token" caption="Reading the protected Firestore flag3 document using the App Check token" />
 
           <FlagBox flag="FAM{4pp_ch3ck_byp4ss_g00d_j0b}" />
 
           <Takeaway>
-            App Check raises the bar, but it is not a substitute for real server-side authorization. Debug tokens are especially dangerous because, once recovered from the app, they let an attacker impersonate the genuine client.
+            App Check raises the bar. It is not a substitute for real server-side authorization. Debug tokens are especially dangerous because, once recovered from the app, they let an attacker impersonate the genuine client.
           </Takeaway>
 
 
           {/* ═══════════════════════════════════════════
-              CHALLENGE 4 — THE ENDPOINT
+              CHALLENGE 4: THE ENDPOINT
               ═══════════════════════════════════════════ */}
           <ChallengeHeader number={4} title="The Endpoint" category="Native Reverse Engineering / API Request Signing" points={400} />
 
@@ -624,7 +624,7 @@ print(out.decode())`}</CodeBlock>
           <Paragraph>I disassembled the native <InlineCode>computeSignature</InlineCode> function and studied its structure piece by piece.</Paragraph>
           <CodeBlock>{`objdump -d libfam.so | grep -A 400 "computeSignature"`}</CodeBlock>
           <Screenshot src={img.c4_2} alt="Disassembling the native computeSignature function" caption="Disassembling the native computeSignature function" />
-          <Screenshot src={img.c4_3} alt="Identifying the constants, states, and hashing building blocks in the assembly" caption="Identifying the constants, states, and hashing building blocks in the assembly" />
+          <Screenshot src={img.c4_3} alt="Identifying the constants, states and hashing building blocks in the assembly" caption="Identifying the constants, states and hashing building blocks in the assembly" />
 
           <Paragraph>The algorithm combined a canonical request string with several well-known building blocks:</Paragraph>
           <ul style={{ paddingLeft: 24, marginBottom: 20, fontFamily: 'var(--font-body)', fontSize: '1.02rem', lineHeight: 2 }}>
@@ -641,7 +641,7 @@ print(out.decode())`}</CodeBlock>
           <Screenshot src={img.c4_4} alt="First Python reconstruction of the signing algorithm" caption="First Python reconstruction of the signing algorithm" />
 
           <SectionHeading>Step 4: First attempt fails</SectionHeading>
-          <Paragraph>Sending the first computed signature returned an error, which is a normal part of reverse engineering. The failure was useful evidence that one small detail was wrong.</Paragraph>
+          <Paragraph>Sending the first computed signature returned an error. This is a normal part of reverse engineering. The failure was useful evidence that one small detail was wrong.</Paragraph>
           <CodeBlock>{`curl -i -X POST "https://ctf.fampay.co/api/check" \\
   -H "Content-Type: application/json" \\
   -H "X-Signature: 2c64c639cabe5382ccd9fe4681277a84a05b00ea3d4d1443f685681298952188" \\
@@ -658,7 +658,7 @@ print(out.decode())`}</CodeBlock>
           <CodeBlock>{`key_byte = KEY_DATA[i % 19] XOR 0xAA
 mixed_byte = input_byte XOR key_byte`}</CodeBlock>
           <Paragraph>
-            The internal states correctly used <InlineCode>mixed_byte</InlineCode>, but my FNV-1a step had mistakenly used the original <InlineCode>input_byte</InlineCode>. The native code actually feeds the transformed <InlineCode>mixed_byte</InlineCode> into FNV-1a as well.
+            The internal states correctly used <InlineCode>mixed_byte</InlineCode>. My FNV-1a step had mistakenly used the original <InlineCode>input_byte</InlineCode>. The native code actually feeds the transformed <InlineCode>mixed_byte</InlineCode> into FNV-1a as well.
           </Paragraph>
           <CodeBlock>{`# incorrect
 fnv ^= byte
@@ -689,16 +689,16 @@ Final signature: 2c64c639cabe5382ccd9fe4681277a847ef6be05f7b3aefdf68568129895218
 
 
           {/* ═══════════════════════════════════════════
-              CHALLENGE 5 — THE VAULT DOOR
+              CHALLENGE 5: THE VAULT DOOR
               ═══════════════════════════════════════════ */}
           <ChallengeHeader number={5} title="The Vault Door" category="Web Application Security / JWT Authentication Bypass / Privilege Escalation" points={350} />
 
           <SectionHeading>The idea behind the challenge</SectionHeading>
           <Paragraph>
-            The challenge presented NexaVault, an internal credential portal. Anyone could create a normal account, but only administrators could open the Vault. The hint was: not all secrets are meant to be strong. The goal was to escalate a normal account into an administrator account.
+            The challenge presented NexaVault, an internal credential portal. Anyone could create a normal account. Only administrators could open the Vault. The hint was: not all secrets are meant to be strong. The goal was to escalate a normal account into an administrator account.
           </Paragraph>
           <Note>
-            <strong>Beginner note:</strong> many web apps remember who you are using a JSON Web Token (JWT). A JWT has three parts separated by dots: header, payload, and signature (<InlineCode>HEADER.PAYLOAD.SIGNATURE</InlineCode>). The payload stores claims such as your username and role. The signature is supposed to stop you from editing those claims. A famous flaw is when a server accepts an unsigned token whose header says the algorithm is <InlineCode>none</InlineCode>.
+            <strong>Beginner note:</strong> many web apps remember who you are using a JSON Web Token (JWT). A JWT has three parts separated by dots: header, payload and signature (<InlineCode>HEADER.PAYLOAD.SIGNATURE</InlineCode>). The payload stores claims such as your username and role. The signature is supposed to stop you from editing those claims. A famous flaw is when a server accepts an unsigned token whose header says the algorithm is <InlineCode>none</InlineCode>.
           </Note>
 
           <SectionHeading>Step 1: Create a normal account and observe the app</SectionHeading>
@@ -706,7 +706,7 @@ Final signature: 2c64c639cabe5382ccd9fe4681277a847ef6be05f7b3aefdf68568129895218
           <CodeBlock>{`Username: arohmaurya
 Password: ctf123`}</CodeBlock>
           <Paragraph>
-            After logging in, the dashboard showed an access level of USER. Normal resources were available, but the Admin Vault was marked Admin only.
+            After logging in, the dashboard showed an access level of USER. Normal resources were available. The Admin Vault was marked Admin only.
           </Paragraph>
           <Screenshot src={img.c5_1} alt="The normal user dashboard with USER access and the Admin Vault locked" caption="The normal user dashboard with USER access and the Admin Vault locked" />
 
@@ -725,7 +725,7 @@ Password: ctf123`}</CodeBlock>
 // payload
 {"sub": "arohmaurya", "role": "user"}`}</CodeBlock>
           <Paragraph>
-            The key claim was <InlineCode>"role": "user"</InlineCode>. If I could change that to <InlineCode>"role": "admin"</InlineCode> and have the server accept it, I would become an administrator. Normally the signature prevents this, so the next step was to test whether the server would accept an unsigned token.
+            The key claim was <InlineCode>"role": "user"</InlineCode>. If I could change that to <InlineCode>"role": "admin"</InlineCode> and have the server accept it, I would become an administrator. Normally the signature prevents this. So the next step was to test whether the server would accept an unsigned token.
           </Paragraph>
           <Screenshot src={img.c5_3} alt="Decoded JWT header and payload showing the user role" caption="Decoded JWT header and payload showing the user role" />
 
@@ -749,7 +749,7 @@ print(token)`}</CodeBlock>
 
           <SectionHeading>Step 5: Replace the cookie and gain admin access</SectionHeading>
           <Paragraph>
-            Back in the developer tools, I replaced only the <InlineCode>nx_access</InlineCode> cookie with the forged token, keeping the <InlineCode>session</InlineCode> cookie intact, then refreshed the page. The access level changed from USER to ADMIN, and the Admin Vault changed from Admin only to Granted.
+            Back in the developer tools, I replaced only the <InlineCode>nx_access</InlineCode> cookie with the forged token, keeping the <InlineCode>session</InlineCode> cookie intact and then refreshed the page. The access level changed from USER to ADMIN. The Admin Vault changed from Admin only to Granted.
           </Paragraph>
           <Screenshot src={img.c5_5} alt="Replacing the nx_access cookie with the forged token" caption="Replacing the nx_access cookie with the forged token" />
           <Screenshot src={img.c5_6} alt="Access level now ADMIN and the Vault unlocked, revealing the flag" caption="Access level now ADMIN and the Vault unlocked, revealing the flag" />
@@ -757,12 +757,12 @@ print(token)`}</CodeBlock>
           <FlagBox flag="FAM{jwt_4lg_n0n3_byp4ss_gr4nt3d}" />
 
           <Takeaway>
-            A server must never trust a token whose algorithm is <InlineCode>none</InlineCode>, and it must always verify the signature with a fixed, server-chosen algorithm. Trusting a role claim from a token that the client can rewrite leads directly to privilege escalation.
+            A server must never trust a token whose algorithm is <InlineCode>none</InlineCode>. It must always verify the signature with a fixed, server-chosen algorithm. Trusting a role claim from a token that the client can rewrite leads directly to privilege escalation.
           </Takeaway>
 
 
           {/* ═══════════════════════════════════════════
-              CHALLENGE 6 — THE CLOUD
+              CHALLENGE 6: THE CLOUD
               ═══════════════════════════════════════════ */}
           <ChallengeHeader number={6} title="The Cloud" category="Cloud Security / SSRF / Instance Metadata / S3" points={500} />
 
@@ -779,24 +779,24 @@ print(token)`}</CodeBlock>
 
           <SectionHeading>Step 1: Map the dashboard's endpoints</SectionHeading>
           <Paragraph>
-            I explored the dashboard and found several endpoints, including <InlineCode>/status</InlineCode>, <InlineCode>/metrics/system</InlineCode>, <InlineCode>/metrics/config</InlineCode>, <InlineCode>/metrics/endpoints</InlineCode>, and a POST endpoint <InlineCode>/internal/webhook</InlineCode>.
+            I explored the dashboard and found several endpoints, including <InlineCode>/status</InlineCode>, <InlineCode>/metrics/system</InlineCode>, <InlineCode>/metrics/config</InlineCode>, <InlineCode>/metrics/endpoints</InlineCode> and a POST endpoint <InlineCode>/internal/webhook</InlineCode>.
           </Paragraph>
           <Paragraph>Reading the configuration endpoint leaked very useful information.</Paragraph>
           <CodeBlock>{`curl "http://43.205.120.10/metrics/config"`}</CodeBlock>
           <Paragraph>
-            This revealed the AWS region <InlineCode>ap-south-1</InlineCode>, the metadata service URL, an S3 bucket named <InlineCode>fam-ctf-cloud-challenge</InlineCode> with a prefix <InlineCode>players/646</InlineCode>, and a note that bucket access was restricted to requests originating from within the VPC (the private cloud network).
+            This revealed the AWS region <InlineCode>ap-south-1</InlineCode>, the metadata service URL, an S3 bucket named <InlineCode>fam-ctf-cloud-challenge</InlineCode> with a prefix <InlineCode>players/646</InlineCode> and a note that bucket access was restricted to requests originating from within the VPC (the private cloud network).
           </Paragraph>
-          <Screenshot src={img.c6_1} alt="The leaked configuration showing the region, bucket, and VPC restriction" caption="The leaked configuration showing the region, bucket, and VPC restriction" />
+          <Screenshot src={img.c6_1} alt="The leaked configuration showing the region, bucket and VPC restriction" caption="The leaked configuration showing the region, bucket and VPC restriction" />
 
           <SectionHeading>Step 2: Identify the SSRF and reach the metadata service</SectionHeading>
           <Paragraph>
-            The <InlineCode>/internal/webhook</InlineCode> endpoint accepts a URL and fetches it from the server. It only allowed addresses in the <InlineCode>169.254.x.x</InlineCode> range or the <InlineCode>amazonaws.com</InlineCode> domain, which is exactly the SSRF I needed to reach the metadata service.
+            The <InlineCode>/internal/webhook</InlineCode> endpoint accepts a URL and fetches it from the server. It only allowed addresses in the <InlineCode>169.254.x.x</InlineCode> range or the <InlineCode>amazonaws.com</InlineCode> domain. This is exactly the SSRF I needed to reach the metadata service.
           </Paragraph>
           <Paragraph>
-            A direct request to <InlineCode>169.254.169.254</InlineCode> was blocked, but a hint said the instance has a name. AWS servers can reach their own metadata using the hostname <InlineCode>instance-data</InlineCode>, which bypassed the filter.
+            A direct request to <InlineCode>169.254.169.254</InlineCode> was blocked. A hint said the instance has a name. AWS servers can reach their own metadata using the hostname <InlineCode>instance-data</InlineCode>. This bypassed the filter.
           </Paragraph>
           <Paragraph>
-            The metadata service uses version 2 (IMDSv2), which first requires fetching a short-lived session token with a PUT request, then using it in a header on later requests.
+            The metadata service uses version 2 (IMDSv2). It first requires fetching a short-lived session token with a PUT request and then using it in a header on later requests.
           </Paragraph>
           <CodeBlock>{`# 1) Get an IMDSv2 session token (through the SSRF)
 curl -sG "http://43.205.120.10/internal/webhook" \\
@@ -811,7 +811,7 @@ curl -sG "http://43.205.120.10/internal/webhook" \\
 
           <SectionHeading>Step 3: Steal the temporary credentials</SectionHeading>
           <Paragraph>
-            Fetching that role's credentials path returned a temporary AccessKeyId, SecretAccessKey, and session Token.
+            Fetching that role's credentials path returned a temporary AccessKeyId, SecretAccessKey and session Token.
           </Paragraph>
           <CodeBlock>{`curl -sG "http://43.205.120.10/internal/webhook" \\
   --data-urlencode "url=http://instance-data/latest/meta-data/iam/security-credentials/ctf-cloud-player-646"`}</CodeBlock>
@@ -830,10 +830,10 @@ curl -sG "http://43.205.120.10/internal/webhook" \\
 
           <SectionHeading>Step 5: Work around the VPC restriction</SectionHeading>
           <Paragraph>
-            Downloading the file directly failed with an access-denied error, because the bucket only answers requests coming from inside the cloud network (the VPC). This is where the SSRF becomes the final key again.
+            Downloading the file directly failed with an access-denied error. The bucket only answers requests coming from inside the cloud network (the VPC). This is where the SSRF becomes the final key again.
           </Paragraph>
           <Paragraph>
-            I generated a temporary pre-signed download URL for the file, then asked the vulnerable webhook (which runs inside the VPC) to fetch that URL for me.
+            I generated a temporary pre-signed download URL for the file and then asked the vulnerable webhook (which runs inside the VPC) to fetch that URL for me.
           </Paragraph>
           <CodeBlock>{`# Create a temporary pre-signed URL for the flag file
 PRESIGNED_URL=$(aws s3 presign s3://fam-ctf-cloud-challenge/players/646/flag.txt)
@@ -842,14 +842,14 @@ PRESIGNED_URL=$(aws s3 presign s3://fam-ctf-cloud-challenge/players/646/flag.txt
 curl -sG "http://43.205.120.10/internal/webhook" \\
   --data-urlencode "url=$PRESIGNED_URL"`}</CodeBlock>
           <Paragraph>
-            Because the request now originated from inside the VPC, S3 served the file, and the flag was returned.
+            Because the request now originated from inside the VPC, S3 served the file and the flag was returned.
           </Paragraph>
           <Screenshot src={img.c6_2} alt="aws s3 presign step and the webhook fetching the flag" caption="aws s3 presign step and the webhook fetching the flag" />
 
           <FlagBox flag="FAM{cl0ud_ssrf_imds_38e13fab9225}" />
 
           <Takeaway>
-            SSRF is dangerous in the cloud because it can reach the metadata service and steal an instance's credentials. Defences include enforcing IMDSv2, giving instance roles the minimum permissions they need, and strictly validating any URL a server is asked to fetch. A network-level restriction like a VPC boundary can still be bypassed if an attacker can make a request from inside that boundary.
+            SSRF is dangerous in the cloud because it can reach the metadata service and steal an instance's credentials. Defences include enforcing IMDSv2, giving instance roles the minimum permissions they need and strictly validating any URL a server is asked to fetch. A network-level restriction like a VPC boundary can still be bypassed if an attacker can make a request from inside that boundary.
           </Takeaway>
 
 
@@ -867,7 +867,7 @@ curl -sG "http://43.205.120.10/internal/webhook" \\
               The six challenges together tell a single story: secrets and trust decisions that live on the client side can always be recovered or forged by a determined attacker.
             </Paragraph>
             <ul style={{ paddingLeft: 24, marginBottom: 20, fontFamily: 'var(--font-body)', fontSize: '1.02rem', lineHeight: 2.0 }}>
-              <li><strong>Challenges 1 to 3</strong> showed that anything shipped inside an Android app — whether plain strings, anonymous tokens, or App Check debug tokens — can be extracted and reused.</li>
+              <li><strong>Challenges 1 to 3</strong> showed that anything shipped inside an Android app (whether plain strings, anonymous tokens or App Check debug tokens) can be extracted and reused.</li>
               <li><strong>Challenge 4</strong> showed that even a custom, obfuscated signing algorithm can be reverse engineered and rebuilt exactly.</li>
               <li><strong>Challenge 5</strong> showed that trusting a role claim from a token the user can edit leads straight to admin access.</li>
               <li><strong>Challenge 6</strong> showed how a single SSRF can cascade into full cloud credential theft and data access.</li>

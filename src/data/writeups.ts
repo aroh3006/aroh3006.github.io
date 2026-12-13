@@ -1,5 +1,5 @@
 // ============================================================
-// writeups.ts — Source of truth for writeup listing entries
+// writeups.ts: Source of truth for writeup listing entries
 // ============================================================
 
 export interface WriteupEntry {
@@ -31,7 +31,7 @@ export const writeups: WriteupEntry[] = [
     slug: "fam-ctf-2026",
     title: "FAM CTF 2026: Full Challenge Writeup",
     description:
-      "Complete technical writeup of all six FAM CTF challenges covering Android static analysis, Firebase authentication and App Check, native reverse engineering, API request signing, JWT privilege escalation, SSRF, and cloud exploitation.",
+      "Complete technical writeup of all six FAM CTF challenges covering Android static analysis, Firebase authentication and App Check, native reverse engineering, API request signing, JWT privilege escalation, SSRF and cloud exploitation.",
     date: "07-08",
     readTime: "25 min read",
     tags: ["CTF", "ANDROID", "REVERSE ENGINEERING", "FIREBASE", "WEB SECURITY", "CLOUD"],
