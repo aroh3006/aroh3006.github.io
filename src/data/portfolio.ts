@@ -338,18 +338,21 @@ export const leadership = [
 ];
 
 export const skills = {
-  Programming: ["Python", "Java", "C", "SQL", "HTML/CSS"],
+  Programming: ["Python", "Java", "C", "SQL", "HTML/CSS", "JavaScript", "TypeScript"],
   Cybersecurity: [
     "VAPT",
-    "Burp Suite",
     "OWASP Top 10",
     "API Security",
     "IDOR Testing",
     "Endpoint Security",
     "Cryptography",
     "Network Reconnaissance",
+    "SSRF",
+    "Authentication (OAuth/JWT)",
+    "Secure Code Review",
+    "Bug Bounty",
   ],
-  Tools: ["Wireshark", "Docker", "Git", "Nmap", "Linux", "Windows", "FastAPI", "OpenCV"],
+  Tools: ["Burp Suite", "Wireshark", "Docker", "Git", "Nmap", "Linux", "Windows", "FastAPI", "OpenCV", "React"],
 };
 
 export const education = [
