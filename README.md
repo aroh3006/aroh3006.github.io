@@ -1,32 +1,65 @@
-# React + TypeScript + Vite
+# Aroh Maurya | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Source code for my personal portfolio at [arohmaurya.me](https://arohmaurya.me).
 
-Currently, two official plugins are available:
+I am a Computer Science (Cyber Security) undergraduate at Manipal Institute of Technology, Bengaluru. The site covers my internships, security projects, certifications, leadership work and CTF writeups.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is on the site
 
-## React Compiler
+- About, experience and education
+- Projects: Loosewire, Vigilance, Watchlist, Password Security Auditor, Lockin and Port Scanner
+- Certifications, with the certificate files linked
+- Leadership and skills
+- Writeups and Blogs
+- Downloadable resume
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS
+- GSAP, Framer Motion and Lenis for animation and smooth scrolling
+- Oxlint for linting
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Project structure
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+src/
+  components/   layout, sections and UI pieces
+  data/
+    portfolio.ts   all portfolio content in one place
+    writeups.ts    writeup index
+public/            resume, certificates and images
+writeups/          standalone writeup pages
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The site has three entry pages: `index.html` (main portfolio), `writeups.html` (writeup list) and `writeups/fam-ctf-2026.html` (the CTF article).
+
+## Run it locally
+
+```
+npm install
+npm run dev
+```
+
+Other scripts:
+
+```
+npm run build     # type check and production build
+npm run preview   # serve the build locally
+npm run lint      # run Oxlint
+```
+
+## Updating content
+
+Most text lives in `src/data/portfolio.ts`. To update the resume, replace `public/Aroh Maurya Resume.pdf`.
+
+## Deployment
+
+Every push to `main` runs a GitHub Actions workflow that builds the site and deploys it to GitHub Pages. The custom domain is set in `CNAME`.
+
+## Contact
+
+- Email: aroh3006@gmail.com
+- LinkedIn: [linkedin.com/in/arohmaurya](https://www.linkedin.com/in/arohmaurya/)
+- GitHub: [aroh3006](https://github.com/aroh3006)
