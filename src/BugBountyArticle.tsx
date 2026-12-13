@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Cursor from './components/layout/Cursor';
-import { Tag, Paragraph } from './components/article/parts';
+import { Tag, Paragraph, Figure } from './components/article/parts';
 
 const paras: string[] = [
   'I started bug bounty hunting about two months ago. Before that I spent time contributing to open source projects on GitHub, mostly finding and fixing security issues in other people\'s codebases. Somewhere along the way I realized I enjoyed the hunting part more than the fixing part. That realization is what pushed me to try bug bounty more seriously. I am still fairly new at this and learning something new almost every week. That is why I wanted to write down what the last two months actually looked like.',
@@ -13,7 +13,7 @@ const paras: string[] = [
   'I also reported a server side request forgery issue on a document collaboration platform. This kind of bug lets a server make requests it should not be able to make on a user\'s behalf, sometimes reaching internal systems that are never meant to be reachable from the outside. That report is still open. The team has stayed responsive throughout. This has made the waiting a lot easier than I expected.',
   'On a widely used project management tool I found a way that one organization\'s project names and member details could show up for a completely different organization. It came down to how the product grouped new accounts together behind the scenes, with no real check that the grouping made sense. It was closed as not applicable. Even so, it taught me a lot about how a feature built purely for convenience, like showing you teams you might want to join, can quietly leak more than it should.',
   'A mobile analytics and session tracking company closed my report as out of scope. The access control issue I found still felt real to me when I wrote it up. That one taught me how important it is to read a program\'s scope and exclusion list carefully before spending real time on something, since the effort is the same either way whether it ends up counting or not.',
-  'A few other reports landed on a budgeting app, a team chat tool and a restaurant booking platform. These were closed as duplicates or out of scope. They covered things like session token reuse, invite flows that were not tied to the right email address, OAuth redirect handling and loyalty point abuse through self referrals. None of them led anywhere in the end. Each one still sharpened how carefully I read a login flow or an invite link before moving on to the next target.',
+  'A few other reports landed on a budgeting app, a team chat tool and a restaurant booking platform. These were closed as informative, not applicable or out of scope. They covered things like session token reuse, invite flows that were not tied to the right email address, OAuth redirect handling and loyalty point abuse through self referrals. None of them led anywhere in the end. Each one still sharpened how carefully I read a login flow or an invite link before moving on to the next target.',
   'I also looked at two open source projects outside the usual bounty platforms. One was a web analytics tool and the other was a secure communication platform used by journalists and their sources. One report was about a permission check missing in a reporting feature, closed as informative. The other was about a race condition in how messages get saved when two actions happen at almost the same time, closed as not applicable after review. Working directly against open source code has been some of the most useful practice I have had so far, mainly because I can actually go back and read the eventual fix once one lands.',
   'I spent some time on a digital identity wallet project tied to a government backed ecosystem, looking at how tokens get issued and verified across the system. I sent in three reports around token validation and replay behavior. All three were closed, two as informative and one as a duplicate. This was still some of the most technically interesting work I did in these two months. The research itself taught me more than a quick successful report usually would.',
   'Two months in, the biggest shift has been in how I think about a target before I even start testing it. I used to jump straight into poking at things. Now I read the scope, the exclusions and the program history first, then spend real time mapping out how accounts, organizations and permissions relate to each other before trying anything. I have learned a lot about authorization, multi tenant systems and how different companies triage incoming reports. The open source security work I did before this is what gave me the push to start. It is also what keeps me going on the slower weeks. There is a lot more to learn from here. That is exactly what I am looking forward to over the next couple of months.',
@@ -83,7 +83,23 @@ export default function BugBountyArticle() {
                   <Paragraph>{p}</Paragraph>
                 </div>
               ) : (
-                <Paragraph key={i}>{p}</Paragraph>
+                <React.Fragment key={i}>
+                  <Paragraph>{p}</Paragraph>
+                  {i === 9 && (
+                    <Figure
+                      src="/bug-bounty-2026/report-outcomes.svg"
+                      alt="Bar chart of 18 reports by outcome: 5 still open, 5 not applicable, 4 informative, 2 duplicate and 2 out of scope."
+                      caption="How my reports ended up, as of 14 December 2026. No company names, on purpose."
+                    />
+                  )}
+                  {i === 2 && (
+                    <Figure
+                      src="/bug-bounty-2026/authorization-test.svg"
+                      alt="Diagram of two organizations with one account each. Dashed arrows ask whether one account can see, change or delete the other's data."
+                      caption="The authorization question behind most of my findings."
+                    />
+                  )}
+                </React.Fragment>
               )
             )}
           </div>
