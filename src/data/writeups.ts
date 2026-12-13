@@ -16,6 +16,17 @@ export interface WriteupEntry {
 
 export const writeups: WriteupEntry[] = [
   {
+    id: "oss-security-2026",
+    slug: "oss-security-2026",
+    title: "Reading Code Nobody Asked Me To: Open Source Security Work, 2026",
+    description:
+      "29 merged pull requests, mostly security fixes, in projects I do not own. Every merged PR grouped by bug type: SSRF, open redirect, missing authorization, command injection, leaked credentials and abuse.",
+    date: "12-14",
+    readTime: "10 min read",
+    tags: ["BLOG", "OPEN SOURCE", "APPSEC", "SSRF", "ACCESS CONTROL"],
+    href: "/writeups/oss-security-2026.html",
+  },
+  {
     id: "fam-ctf-2026",
     slug: "fam-ctf-2026",
     title: "FAM CTF 2026: Full Challenge Writeup",
