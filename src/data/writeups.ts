@@ -16,6 +16,17 @@ export interface WriteupEntry {
 
 export const writeups: WriteupEntry[] = [
   {
+    id: "bug-bounty-2026",
+    slug: "bug-bounty-2026",
+    title: "How Two Months of Bug Bounty Hunting Changed How I Test",
+    description:
+      "A general look at my first two months of bug bounty hunting. Authorization testing across accounts and tenants, reports closed as duplicates or out of scope and how I now prepare before testing a target.",
+    date: "12-14",
+    readTime: "6 min read",
+    tags: ["BLOG", "BUG BOUNTY", "AUTHORIZATION", "MULTI-TENANT"],
+    href: "/writeups/bug-bounty-2026.html",
+  },
+  {
     id: "oss-security-2026",
     slug: "oss-security-2026",
     title: "Reading Code Nobody Asked Me To: Open Source Security Work, 2026",

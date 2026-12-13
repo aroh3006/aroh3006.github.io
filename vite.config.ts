@@ -12,6 +12,7 @@ export default defineConfig({
         writeups: resolve(__dirname, 'writeups.html'),
         'fam-ctf-2026': resolve(__dirname, 'writeups/fam-ctf-2026.html'),
         'oss-security-2026': resolve(__dirname, 'writeups/oss-security-2026.html'),
+        'bug-bounty-2026': resolve(__dirname, 'writeups/bug-bounty-2026.html'),
       }
     }
   }
